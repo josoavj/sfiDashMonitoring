@@ -18,7 +18,7 @@
     "monitoring",
     "websocket"
   ],
-  "author": "",
+  "author": "josoavj, haritsimba",
   "license": "ISC",
   "dependencies": {
     "@elastic/elasticsearch": "^8.11.0",
