@@ -26,7 +26,7 @@ echo -e "${BLUE}╚════════════════════�
 
 # Check si .env exists
 if [ -f "$ENV_FILE" ]; then
-    echo -e "${YELLOW}⚠️  Fichier .env existe déjà${NC}"
+    echo -e "${YELLOW} Fichier .env existe déjà${NC}"
     read -p "Voulez-vous le régénérer? (y/n) " -n 1 -r
     echo
     if [[ ! $REPLY =~ ^[Yy]$ ]]; then
@@ -34,16 +34,16 @@ if [ -f "$ENV_FILE" ]; then
         exit 0
     fi
     cp "$ENV_FILE" "$ENV_FILE.backup.$(date +%s)"
-    echo -e "${GREEN}✓ Backup créé: $ENV_FILE.backup*${NC}\n"
+    echo -e "${GREEN} Backup créé: $ENV_FILE.backup*${NC}\n"
 fi
 
 # Check template
 if [ ! -f "$ENV_TEMPLATE" ]; then
-    echo -e "${RED}❌ Fichier template .env.template non trouvé${NC}"
+    echo -e "${RED} Fichier template .env.template non trouvé${NC}"
     exit 1
 fi
 
-echo -e "${BLUE}🔐 Génération des secrets sécurisés...${NC}\n"
+echo -e "${BLUE} Génération des secrets sécurisés...${NC}\n"
 
 # Générer les secrets
 JWT_SECRET=$(openssl rand -base64 32)
@@ -211,20 +211,20 @@ echo -e "${GREEN}✓ Fichier .env créé avec permissions 600${NC}\n"
 
 # Vérifier les certificats Elasticsearch
 if [ ! -f "$BACKEND_DIR/certs/http_ca.crt" ]; then
-    echo -e "${YELLOW}⚠️  Certificat ES non trouvé: $BACKEND_DIR/certs/http_ca.crt${NC}"
+    echo -e "${YELLOW} Certificat ES non trouvé: $BACKEND_DIR/certs/http_ca.crt${NC}"
     echo -e "${CYAN}   Pour l'obtenir: curl --cacert /path/to/ca.crt ...${NC}"
     echo -e "${CYAN}   Ou modifier ES_CERT_PATH dans .env${NC}\n"
 fi
 
 # Summary
 echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-echo -e "${GREEN}✅ Configuration terminée${NC}\n"
+echo -e "${GREEN} Configuration terminée${NC}\n"
 echo -e "Fichier: ${CYAN}$ENV_FILE${NC}"
 echo -e "Permissions: ${CYAN}600 (lecture/écriture owner seulement)${NC}"
 echo -e "Environnement: ${CYAN}$NODE_ENV${NC}\n"
 
 if [ "$NODE_ENV" = "production" ]; then
-    echo -e "${YELLOW}⚠️  LISTE DE VÉRIFICATION PRODUCTION:${NC}"
+    echo -e "${YELLOW} LISTE DE VÉRIFICATION PRODUCTION:${NC}"
     echo -e "  ${CYAN}☐${NC} HTTPS/SSL configuré"
     echo -e "  ${CYAN}☐${NC} Certificats installés"
     echo -e "  ${CYAN}☐${NC} Database backup effectué"
