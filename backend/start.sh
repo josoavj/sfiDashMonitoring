@@ -4,30 +4,30 @@ set -euo pipefail
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 cd "$SCRIPT_DIR"
 
-echo "🚀 Starting SFI Dash Monitoring Backend..."
+echo "[START] Starting SFI Dash Monitoring Backend..."
 
 # Create necessary directories
-echo "📁 Creating data directory..."
+echo "[INFO] Creating data directory..."
 mkdir -p ../data
 mkdir -p ../logs
 
 # Install dependencies if needed
 if [ ! -d "node_modules" ]; then
-  echo "📦 Installing backend dependencies..."
+  echo "[DEPS] Installing backend dependencies..."
   npm install
 fi
 
 # Check .env configuration
 if [ ! -f ".env" ]; then
-  echo "⚠️  .env not found. Copying from envDefault..."
+  echo "[ERROR] .env not found. Copying from envDefault..."
   cp envDefault .env
-  echo "✅ Created .env (please update with your configuration)"
+  echo "[SUCCESS] Created .env (please update with your configuration)"
 fi
 
 # Start backend
-echo "⚙️  Starting Node.js server..."
+echo "[START]  Starting Node.js server..."
 nohup node server.js > ../logs/backend.log 2>&1 &
 BACKEND_PID=$!
-echo "✅ Backend started (pid $BACKEND_PID)"
-echo "📝 Logs: ../logs/backend.log"
-echo "🔗 Backend running at: http://localhost:3001"
+echo "[INFO] Backend started (pid $BACKEND_PID)"
+echo "[INFO] Logs: ../logs/backend.log"
+echo "[INFO] Backend running at: http://localhost:3001"
