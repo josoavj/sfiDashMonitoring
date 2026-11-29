@@ -75,21 +75,21 @@ if [ ! -d "$PROJECT_ROOT/node_modules" ]; then
   npm install
   echo -e "${GREEN} [SUCCESS] Dépendances frontend installées${NC}\n"
 else
-  echo -e "${YELLOW}⚠ Dépendances frontend déjà installées${NC}\n"
+  echo -e "${YELLOW} [NOTICE] Dépendances frontend déjà installées${NC}\n"
 fi
 
 # Build frontend
-echo -e "${CYAN}🔨 Build frontend...${NC}"
+echo -e "${CYAN} [DEBUG] Build frontend...${NC}"
 cd "$PROJECT_ROOT"
 npm run build
-echo -e "${GREEN}✓ Frontend compilé${NC}\n"
+echo -e "${GREEN} [SUCCESS] Frontend compilé${NC}\n"
 
 # Summary
 echo -e "${GREEN}╔════════════════════════════════════════════════════════╗${NC}"
-echo -e "${GREEN}║  ✅ Setup Terminé avec Succès                          ║${NC}"
+echo -e "${GREEN}║     Setup Terminé avec Succès                          ║${NC}"
 echo -e "${GREEN}╚════════════════════════════════════════════════════════╝${NC}\n"
 
-echo -e "${CYAN}🚀 Prêt à démarrer!${NC}\n"
+echo -e "${CYAN} [INFO] Prêt à démarrer!${NC}\n"
 
 echo -e "${YELLOW}Options de démarrage:${NC}"
 echo -e "  1️⃣  Tout en un (backend + frontend):"
@@ -101,16 +101,16 @@ echo -e "      ${GREEN}./local/start-backend-only.sh${NC}\n"
 echo -e "  3️⃣  Frontend seul:"
 echo -e "      ${GREEN}./local/start-frontend-only.sh${NC}\n"
 
-echo -e "${CYAN}📖 Documentation:${NC}"
+echo -e "${CYAN}[INFO] Documentation:${NC}"
 echo -e "  Voir ${GREEN}./local/README.md${NC} pour plus de détails\n"
 
-echo -e "${YELLOW}ℹ️  Configuration requise:${NC}"
+echo -e "${YELLOW} [WARNING] Configuration requise:${NC}"
 echo -e "  1. Mettez à jour ${GREEN}backend/.env${NC} avec:"
 echo -e "     - Credentials Elasticsearch (ES_NODE, ES_USERNAME, ES_PASSWORD)"
 echo -e "     - JWT secrets sécurisés (optionnel en dev)"
 echo -e "     - URLs frontend si différent de localhost:5173\n"
 
-echo -e "${YELLOW}🔐 En production:${NC}"
+echo -e "${YELLOW} [NOTICE] En production:${NC}"
 echo -e "  - Changez JWT_SECRET et JWT_REFRESH_SECRET"
 echo -e "  - Utilisez une base de données PostgreSQL/MariaDB"
 echo -e "  - Configurez les certificats SSL/TLS\n"
