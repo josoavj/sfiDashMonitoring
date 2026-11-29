@@ -139,7 +139,7 @@ chown -R sfi:sfi /usr/share/nginx/html
 # 9. Configure Nginx
 # ================================================
 echo -e "${YELLOW}[9/10] Configuration de Nginx...${NC}"
-cp /opt/sfiDashMonitoring/deployed/conf/nginx.conf /etc/nginx/nginx.conf
+cp /opt/sfiDashMonitoring/deploy/production/conf/nginx.conf /etc/nginx/nginx.conf
 
 # Test Nginx configuration
 nginx -t
@@ -157,7 +157,7 @@ fi
 echo -e "${YELLOW}[10/10] Configuration des services Systemd...${NC}"
 
 # Backend service
-cp /opt/sfiDashMonitoring/deployed/service/sfiDashMonitoring-backend.service /etc/systemd/system/
+cp /opt/sfiDashMonitoring/deploy/production/services/sfiDashMonitoring-backend.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable sfiDashMonitoring-backend.service
 
