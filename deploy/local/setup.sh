@@ -22,58 +22,58 @@ echo -e "${BLUE}║  SFI Dashboard Monitoring - Setup Initial              ║${
 echo -e "${BLUE}╚════════════════════════════════════════════════════════╝${NC}\n"
 
 # Check Node.js and npm
-echo -e "${CYAN}🔍 Vérifications...${NC}"
+echo -e "${CYAN} [INFO] Vérifications...${NC}"
 if ! command -v node &>/dev/null; then
-  echo -e "${RED}❌ Node.js n'est pas installé${NC}"
+  echo -e "${RED} [NOTICE] Node.js n'est pas installé${NC}"
   echo -e "   Installez Node.js depuis https://nodejs.org/${NC}"
   exit 1
 fi
-echo -e "${GREEN}✓ Node.js: $(node --version)${NC}"
+echo -e "${GREEN} [SUCCESS] Node.js: $(node --version)${NC}"
 
 if ! command -v npm &>/dev/null; then
-  echo -e "${RED}❌ npm n'est pas installé${NC}"
+  echo -e "${RED} [NOTICE] npm n'est pas installé${NC}"
   exit 1
 fi
-echo -e "${GREEN}✓ npm: $(npm --version)${NC}\n"
+echo -e "${GREEN} [SUCCESS] npm: $(npm --version)${NC}\n"
 
 # Create directories
-echo -e "${CYAN}📁 Création des répertoires...${NC}"
+echo -e "${CYAN} [INFO] Création des répertoires...${NC}"
 mkdir -p "$PROJECT_ROOT/data"
 mkdir -p "$PROJECT_ROOT/logs"
 mkdir -p "$PROJECT_ROOT/backend/certs"
-echo -e "${GREEN}✓ Répertoires créés${NC}\n"
+echo -e "${GREEN} [SUCCESS] Répertoires créés${NC}\n"
 
 # Setup backend .env
-echo -e "${CYAN}🔧 Configuration backend...${NC}"
+echo -e "${CYAN} [CONF] Configuration backend...${NC}"
 if [ ! -f "$PROJECT_ROOT/backend/.env" ]; then
   if [ -f "$PROJECT_ROOT/backend/envDefault" ]; then
     cp "$PROJECT_ROOT/backend/envDefault" "$PROJECT_ROOT/backend/.env"
-    echo -e "${GREEN}✓ Créé backend/.env${NC}"
+    echo -e "${GREEN} [DONE] Créé backend/.env${NC}"
   else
-    echo -e "${RED}❌ envDefault non trouvé${NC}"
+    echo -e "${RED} [ERROR] envDefault non trouvé${NC}"
     exit 1
   fi
 else
-  echo -e "${YELLOW}⚠ backend/.env existe déjà (non modifié)${NC}"
+  echo -e "${YELLOW} [NOTICE] backend/.env existe déjà (non modifié)${NC}"
 fi
 
 # Install backend dependencies
 if [ ! -d "$PROJECT_ROOT/backend/node_modules" ]; then
-  echo -e "${CYAN}📦 Installation dépendances backend...${NC}"
+  echo -e "${CYAN} [INFO] Installation dépendances backend...${NC}"
   cd "$PROJECT_ROOT/backend"
   npm install
   cd "$PROJECT_ROOT"
-  echo -e "${GREEN}✓ Dépendances backend installées${NC}\n"
+  echo -e "${GREEN} [SUCCESS] Dépendances backend installées${NC}\n"
 else
-  echo -e "${YELLOW}⚠ Dépendances backend déjà installées${NC}\n"
+  echo -e "${YELLOW} [NOTICE] Dépendances backend déjà installées${NC}\n"
 fi
 
 # Install frontend dependencies
 if [ ! -d "$PROJECT_ROOT/node_modules" ]; then
-  echo -e "${CYAN}📦 Installation dépendances frontend...${NC}"
+  echo -e "${CYAN} [INFO] Installation dépendances frontend...${NC}"
   cd "$PROJECT_ROOT"
   npm install
-  echo -e "${GREEN}✓ Dépendances frontend installées${NC}\n"
+  echo -e "${GREEN} [SUCCESS] Dépendances frontend installées${NC}\n"
 else
   echo -e "${YELLOW}⚠ Dépendances frontend déjà installées${NC}\n"
 fi
