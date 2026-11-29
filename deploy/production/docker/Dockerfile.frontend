@@ -18,7 +18,7 @@ FROM nginx:alpine
 COPY --from=builder /app/frontend/dist /usr/share/nginx/html
 
 # Copy nginx config
-COPY deployed/conf/nginx.conf /etc/nginx/nginx.conf
+COPY deploy/production/conf/nginx.conf /etc/nginx/nginx.conf
 
 EXPOSE 80
 

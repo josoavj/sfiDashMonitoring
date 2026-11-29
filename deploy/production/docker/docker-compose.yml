@@ -5,7 +5,7 @@ services:
   backend:
     build:
       context: ../..
-      dockerfile: deployed/docker/Dockerfile.backend
+      dockerfile: deploy/production/docker/Dockerfile.backend
     container_name: sfi-monitoring-backend
     ports:
       - "3001:3001"  # Accessible depuis le réseau
@@ -46,7 +46,7 @@ services:
   frontend:
     build:
       context: ../..
-      dockerfile: deployed/docker/Dockerfile.frontend
+      dockerfile: deploy/production/docker/Dockerfile.frontend
       args:
         - VITE_API_URL=http://${SERVER_IP:-192.168.1.100}:3001
         - VITE_BACKEND_WS_URL=ws://${SERVER_IP:-192.168.1.100}:3001

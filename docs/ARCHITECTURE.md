@@ -14,20 +14,21 @@ Le projet utilise une **architecture à deux modes** pour permettre flexibilité
 ```
 sfiDashMonitoring/
 │
-├── local/                              ← MODE LOCAL (Développement)
-│   ├── .env.local                         Configuration frontend localhost
-│   ├── start.sh                           ← Démarrer services locaux
-│   ├── test.sh                            Tester configuration
-│   ├── configure.sh                       Initialiser configuration
-│   ├── test-websocket.sh                  Tester WebSocket
-│   └── README.md                          Documentation LOCAL
-│
-├── deployed/                           ← MODE DEPLOYED (Production)
-│   ├── .env.example                       Template env réseau
-│   ├── .env.production                    Variables de production
-│   ├── docker-compose.yml                 Orchestration Docker
-│   ├── Dockerfile.backend                 Image Docker backend
-│   ├── Dockerfile.frontend                Image Docker frontend
+├── deploy/
+│   ├── local/                          ← MODE LOCAL (Développement)
+│   │   ├── .env.local                     Configuration frontend localhost
+│   │   ├── start.sh                       ← Démarrer services locaux
+│   │   ├── test.sh                        Tester configuration
+│   │   ├── configure.sh                   Initialiser configuration
+│   │   ├── test-websocket.sh              Tester WebSocket
+│   │   └── README.md                      Documentation LOCAL
+│   │
+│   └── production/                     ← MODE PRODUCTION (ex-deployed)
+│       ├── .env.example                   Template env réseau
+│       ├── .env.production                Variables de production
+│       ├── docker-compose.yml             Orchestration Docker
+│       ├── Dockerfile.backend             Image Docker backend
+│       ├── Dockerfile.frontend            Image Docker frontend
 │   ├── nginx.conf                         Configuration Nginx (proxy + statique)
 │   ├── start.sh                           ← Démarrer avec Docker
 │   ├── health-check.sh                    Vérifier santé services

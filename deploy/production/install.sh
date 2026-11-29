@@ -422,8 +422,8 @@ echo "  sudo journalctl -u sfi-monitoring-backend -f"
 print_header "Étape 13 : Configuration des permissions pour $APP_USER"
 
 # Rendre les fichiers de déploiement exécutables
-chmod +x $APP_DIR/deployed/*.sh
-chown $APP_USER:$APP_USER $APP_DIR/deployed/*.sh
+chmod +x $APP_DIR/deploy/production/*.sh
+chown $APP_USER:$APP_USER $APP_DIR/deploy/production/*.sh
 
 # Permissions pour les répertoires
 find $APP_DIR -type d -exec chmod u+rwx,g+rx {} \;

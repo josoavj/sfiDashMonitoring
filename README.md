@@ -306,22 +306,22 @@ sfiDashMonitoring/
 │   │   └── health-check.sh      ← Vérifier santé services
 │   └── README.md                ← Docs scripts
 │
-├── local/                       ← Mode développement (localhost)
-│   ├── start.sh                 ← Démarrer services
-│   ├── test.sh                  ← Tester configuration
-│   ├── configure.sh             ← Initialiser
-│   └── README.md                ← Docs LOCAL
-│
-├── deployed/                    ← Mode production (réseau)
-│   ├── docker-compose.yml       ← Orchestration Docker
-│   ├── Dockerfile.backend       ← Image backend
-│   ├── Dockerfile.frontend      ← Image frontend
-│   ├── nginx.conf               ← Configuration Nginx
-│   ├── .env.production          ← Template env
-│   ├── start.sh                 ← Démarrer avec Docker
-│   ├── health-check.sh          ← Vérifier services
-│   ├── sfiDashMonitoring-*.service ← Systemd units
-│   └── README.md                ← Docs DEPLOYED
+├── deploy/
+│   ├── local/                   ← Mode développement (localhost)
+│   │   ├── start.sh             ← Démarrer services
+│   │   ├── test.sh              ← Tester configuration
+│   │   ├── configure.sh         ← Initialiser
+│   │   └── README.md            ← Docs LOCAL
+│   │
+│   └── production/              ← Mode production (réseau - ex-deployed)
+│       ├── docker-compose.yml   ← Orchestration Docker
+│       ├── Dockerfile.backend   ← Image backend
+│       ├── Dockerfile.frontend  ← Image frontend
+│       ├── nginx.conf           ← Configuration Nginx
+│       ├── .env.production      ← Template env
+│       ├── start.sh             ← Démarrer avec Docker
+│       ├── health-check.sh      ← Vérifier services
+│       └── README.md            ← Docs DEPLOYED
 │
 ├── backend/                     ← Code backend Node.js (Isolé)
 ├── frontend/                    ← Code frontend React/Vite (Isolé)
