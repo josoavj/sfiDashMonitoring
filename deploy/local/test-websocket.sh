@@ -20,8 +20,8 @@ echo -e "3. Copie et exécute le code:\n"
 cat << 'EOF'
 const { io } = await import('socket.io-client');
 const socket = io('ws://localhost:3001', { transports: ['websocket'] });
-socket.on('connect', () => console.log('✅ Connecté!'));
-socket.on('error', (e) => console.error('❌ Erreur:', e));
+socket.on('connect', () => console.log('[OK] Connecté!'));
+socket.on('error', (e) => console.error('[ERROR] Erreur:', e));
 setTimeout(() => socket.disconnect(), 10000);
 EOF
 
@@ -30,9 +30,9 @@ echo -e "${BLUE}║  État du serveur${NC}"
 echo -e "${BLUE}╚════════════════════════════════════════════════════════╝${NC}\n"
 
 if curl -s http://localhost:3001 > /dev/null 2>&1; then
-    echo -e "${GREEN}  ✓ Backend en écoute${NC}\n"
+    echo -e "${GREEN}  [OK] Backend en écoute${NC}\n"
 else
-    echo -e "${RED}  ✗ Backend non accessible${NC}"
+    echo -e "${RED}  [FAIL] Backend non accessible${NC}"
     echo -e "${YELLOW}  Lancer: ./start.sh${NC}\n"
     exit 1
 fi

@@ -17,10 +17,10 @@ SUCCESS=0
 
 check_result() {
     if [ $1 -eq 0 ]; then
-        echo -e "${GREEN}✓ $2${NC}"
+        echo -e "${GREEN}[OK] $2${NC}"
         ((SUCCESS++))
     else
-        echo -e "${RED}✗ $2${NC}"
+        echo -e "${RED}[FAIL] $2${NC}"
         ((FAILED++))
     fi
 }
@@ -127,10 +127,10 @@ echo ""
 echo -e "${YELLOW}[Logs]${NC}"
 ERROR_COUNT=$(journalctl -u sfiDashMonitoring-backend -n 100 2>/dev/null | grep -i "error" | wc -l)
 if [ $ERROR_COUNT -eq 0 ]; then
-    echo -e "${GREEN}✓ Pas d'erreurs récentes${NC}"
+    echo -e "${GREEN}[OK] Pas d'erreurs récentes${NC}"
     ((SUCCESS++))
 else
-    echo -e "${YELLOW}⚠ $ERROR_COUNT erreurs détectées dans les logs${NC}"
+    echo -e "${YELLOW}[WARNING] $ERROR_COUNT erreurs détectées dans les logs${NC}"
 fi
 
 # 10. Vérifier la connectivité Elasticsearch
@@ -138,10 +138,10 @@ echo ""
 echo -e "${YELLOW}[Elasticsearch]${NC}"
 ES_CHECK=$(curl -s -k --user stgSFI:Police2405$ https://172.27.28.14:9200 2>/dev/null | grep -q "cluster_name" && echo "1" || echo "0")
 if [ "$ES_CHECK" = "1" ]; then
-    echo -e "${GREEN}✓ Connexion Elasticsearch réussie${NC}"
+    echo -e "${GREEN}[OK] Connexion Elasticsearch réussie${NC}"
     ((SUCCESS++))
 else
-    echo -e "${YELLOW}⚠ Impossible de vérifier Elasticsearch${NC}"
+    echo -e "${YELLOW}[WARNING] Impossible de vérifier Elasticsearch${NC}"
 fi
 
 # ================================================
@@ -156,14 +156,14 @@ echo -e "${RED}Vérifications échouées: $FAILED${NC}"
 echo ""
 
 if [ $FAILED -eq 0 ]; then
-    echo -e "${GREEN}✓ Déploiement vérifié avec succès!${NC}"
+    echo -e "${GREEN}[OK] Déploiement vérifié avec succès!${NC}"
     echo ""
     echo "Accès à l'application:"
     echo -e "${BLUE}http://172.27.28.14${NC}"
     echo ""
     exit 0
 else
-    echo -e "${RED}✗ Des vérifications ont échoué.${NC}"
+    echo -e "${RED}[FAIL] Des vérifications ont échoué.${NC}"
     echo ""
     echo "Points de vérification à faire:"
     echo "1. Vérifier les logs: sudo journalctl -u sfiDashMonitoring-backend -f"

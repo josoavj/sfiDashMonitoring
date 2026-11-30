@@ -2,7 +2,7 @@
 
 # Vérification complète du déploiement
 
-echo "🔍 Vérification du déploiement SFI Dashboard..."
+echo "[INFO] Vérification du déploiement SFI Dashboard..."
 echo ""
 
 ERRORS=0
@@ -16,15 +16,15 @@ NC='\033[0m'
 
 check() {
     if [ $1 -eq 0 ]; then
-        echo -e "${GREEN}✅ $2${NC}"
+        echo -e "${GREEN}[OK] $2${NC}"
     else
-        echo -e "${RED}❌ $2${NC}"
+        echo -e "${RED}[FAIL] $2${NC}"
         ((ERRORS++))
     fi
 }
 
 warn() {
-    echo -e "${YELLOW}⚠️  $1${NC}"
+    echo -e "${YELLOW}[WARNING] $1${NC}"
     ((WARNINGS++))
 }
 
@@ -114,7 +114,7 @@ check $? "Backend accessible (localhost:3001)"
 # Elasticsearch
 ES_CHECK=$(curl -s -k --user stgSFI:Police2405$ https://172.27.28.14:9200 2>/dev/null | grep -q "cluster_name" && echo "0" || echo "1")
 if [ "$ES_CHECK" = "0" ]; then
-    echo -e "${GREEN}✅ Elasticsearch accessible${NC}"
+    echo -e "${GREEN}[OK] Elasticsearch accessible${NC}"
 else
     warn "Elasticsearch peut ne pas être accessible (verificar les identifiants)"
 fi
@@ -124,7 +124,7 @@ echo ""
 echo -e "${YELLOW}[LOGS]${NC}"
 LOG_ERRORS=$(sudo journalctl -u sfiDashMonitoring-backend -n 50 2>/dev/null | grep -i "error" | wc -l)
 if [ $LOG_ERRORS -eq 0 ]; then
-    echo -e "${GREEN}✅ Pas d'erreurs récentes${NC}"
+    echo -e "${GREEN}[OK] Pas d'erreurs récentes${NC}"
 else
     warn "$LOG_ERRORS erreurs détectées dans les logs récents"
 fi
@@ -133,13 +133,13 @@ fi
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 if [ $ERRORS -eq 0 ]; then
-    echo -e "${GREEN}✅ DÉPLOIEMENT OK - Prêt à l'emploi!${NC}"
+    echo -e "${GREEN}[OK] DÉPLOIEMENT OK - Prêt à l'emploi!${NC}"
     echo ""
     echo "Accès: http://172.27.28.14"
     echo ""
     exit 0
 else
-    echo -e "${RED}❌ $ERRORS ERREUR(S) DÉTECTÉE(S)${NC}"
+    echo -e "${RED}[FAIL] $ERRORS ERREUR(S) DÉTECTÉE(S)${NC}"
     echo ""
     if [ $WARNINGS -gt 0 ]; then
         echo "Avertissements: $WARNINGS"
