@@ -24,19 +24,19 @@ print_header() {
 }
 
 print_ok() {
-    echo -e "${GREEN}✓${NC} $1"
+    echo -e "${GREEN}[OK]${NC} $1"
 }
 
 print_fail() {
-    echo -e "${RED}✗${NC} $1"
+    echo -e "${RED}[FAIL]${NC} $1"
 }
 
 print_warning() {
-    echo -e "${YELLOW}⚠${NC} $1"
+    echo -e "${YELLOW}[WARNING]${NC} $1"
 }
 
 print_info() {
-    echo -e "${BLUE}ℹ${NC} $1"
+    echo -e "${BLUE}[INFO]${NC} $1"
 }
 
 # Compteurs
@@ -59,10 +59,10 @@ test_item() {
     fi
 }
 
-print_header "🧪 Vérification du Déploiement SFI Dashboard"
+print_header "Vérification du Déploiement SFI Dashboard"
 
 # ============ SERVICES ============
-print_header "1️⃣ État des Services"
+print_header "1. État des Services"
 
 echo ""
 print_info "Backend Service:"
@@ -239,7 +239,7 @@ else
 fi
 
 # ============ ELASTICSEARCH ============
-print_header "6️⃣ Vérification Elasticsearch"
+print_header "6. Vérification Elasticsearch"
 
 echo ""
 print_info "Elasticsearch Health:"
@@ -257,7 +257,7 @@ else
 fi
 
 # ============ NGINX ============
-print_header "7️⃣ Vérification Nginx"
+print_header "7. Vérification Nginx"
 
 echo ""
 print_info "Nginx Configuration Test:"
