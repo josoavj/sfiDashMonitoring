@@ -21,7 +21,7 @@ cd "$PROJECT_ROOT"
 mkdir -p data logs
 
 cleanup() {
-  echo -e "\n${YELLOW}⏹️  Arrêt du serveur backend...${NC}"
+  echo -e "\n${YELLOW}[STOP] Arrêt du serveur backend...${NC}"
   exit 0
 }
 
@@ -36,25 +36,25 @@ mkdir -p data logs
 
 # Setup backend .env if missing
 if [ ! -f "backend/.env" ]; then
-  echo -e "${YELLOW}⚠️  backend/.env manquant${NC}"
+  echo -e "${YELLOW}[WARNING] backend/.env manquant${NC}"
   if [ -f "backend/envDefault" ]; then
     cp backend/envDefault backend/.env
-    echo -e "${GREEN}✓ Créé à partir de envDefault${NC}"
+    echo -e "${GREEN}[OK] Créé à partir de envDefault${NC}"
   fi
 fi
 
 # Install dependencies if missing
 if [ ! -d "backend/node_modules" ]; then
-  echo -e "${BLUE}📦 Installation des dépendances backend...${NC}"
+  echo -e "${BLUE}[INFO] Installation des dépendances backend...${NC}"
   cd backend
   npm install
   cd "$PROJECT_ROOT"
-  echo -e "${GREEN}✓ Dépendances installées${NC}\n"
+  echo -e "${GREEN}[OK] Dépendances installées${NC}\n"
 fi
 
 # Start backend
 echo -e "${CYAN}═══════════════════════════════════════════════════════${NC}"
-echo -e "${CYAN}📍 Démarrage du Backend - Mode LOCAL${NC}"
+echo -e "${CYAN}[START] Démarrage du Backend - Mode LOCAL${NC}"
 echo -e "${CYAN}═══════════════════════════════════════════════════════${NC}"
 
 export HOST=0.0.0.0
@@ -62,13 +62,13 @@ export PORT=3001
 export FRONTEND_URL="http://localhost:5173 http://127.0.0.1:5173"
 export NODE_ENV=development
 
-echo -e "${GREEN}✅ Configuration:${NC}"
-echo -e "  🖥️  Host:         $HOST:$PORT"
-echo -e "  🌐 Frontend URL: $FRONTEND_URL"
-echo -e "  📊 Database:     SQLite (data/backend.sqlite)"
-echo -e "  📝 Logs:         logs/backend.log\n"
+echo -e "${GREEN}[INFO] Configuration:${NC}"
+echo -e "  Host:         $HOST:$PORT"
+echo -e "  Frontend URL: $FRONTEND_URL"
+echo -e "  Database:     SQLite (data/backend.sqlite)"
+echo -e "  Logs:         logs/backend.log\n"
 
-echo -e "${YELLOW}⏳ Lancement du serveur...${NC}\n"
+echo -e "${YELLOW}[INFO] Lancement du serveur...${NC}\n"
 
 cd backend
 node server.js
