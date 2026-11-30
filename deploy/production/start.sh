@@ -25,8 +25,8 @@ echo -e "${BLUE}╚════════════════════�
 
 # Check if running with docker-compose
 if command -v docker-compose &>/dev/null; then
-    echo -e "${BLUE}🐳 Déploiement avec Docker Compose${NC}\n"
-    cd deployed
+    echo -e "${BLUE}[INFO] Déploiement avec Docker Compose${NC}\n"
+    cd deploy/production
     
     # Read IP from .env.production or use default
     SERVER_IP=${SERVER_IP:-192.168.1.100}
@@ -39,7 +39,7 @@ if command -v docker-compose &>/dev/null; then
     echo -e "${BLUE}  Démarrage Docker Compose...${NC}\n"
     docker-compose up -d
     
-    echo -e "${GREEN}✅ Services déployés${NC}\n"
+    echo -e "${GREEN}[SUCCESS] Services déployés${NC}\n"
     echo -e "  Logs: docker-compose logs -f"
     echo -e "  Status: docker-compose ps\n"
     exit 0
@@ -47,7 +47,7 @@ fi
 
 # Alternative: Systemd deployment (si Docker non disponible)
 if systemctl --version &>/dev/null; then
-    echo -e "${BLUE}🔧 Déploiement avec Systemd${NC}\n"
+    echo -e "${BLUE}[INFO] Déploiement avec Systemd${NC}\n"
     echo -e "${YELLOW}  À configurer manuellement:${NC}"
     echo -e "    1. Copier sfiDashMonitoring-backend.service vers /etc/systemd/system/"
     echo -e "    2. Copier sfiDashMonitoring-frontend.service vers /etc/systemd/system/"
@@ -57,5 +57,5 @@ if systemctl --version &>/dev/null; then
     exit 1
 fi
 
-echo -e "${RED}❌ Docker et Systemd non disponibles${NC}\n"
+echo -e "${RED}[ERROR] Docker et Systemd non disponibles${NC}\n"
 exit 1
