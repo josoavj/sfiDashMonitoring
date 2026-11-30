@@ -87,22 +87,22 @@ echo -e "${BLUE}Vérification Finale${NC}"
 echo -e "${BLUE}========================================${NC}"
 
 if sudo systemctl is-active --quiet sfiDashMonitoring-backend; then
-    echo -e "${GREEN}✓ Service backend est actif${NC}"
+    echo -e "${GREEN}[OK] Service backend est actif${NC}"
 else
-    echo -e "${RED}✗ Erreur: Service backend n'est pas actif${NC}"
+    echo -e "${RED}[FAIL] Erreur: Service backend n'est pas actif${NC}"
     echo "Consultez les logs: sudo journalctl -u sfiDashMonitoring-backend -f"
     exit 1
 fi
 
 if sudo systemctl is-active --quiet nginx; then
-    echo -e "${GREEN}✓ Service Nginx est actif${NC}"
+    echo -e "${GREEN}[OK] Service Nginx est actif${NC}"
 else
-    echo -e "${RED}✗ Erreur: Service Nginx n'est pas actif${NC}"
+    echo -e "${RED}[FAIL] Erreur: Service Nginx n'est pas actif${NC}"
     exit 1
 fi
 
 echo ""
-echo -e "${GREEN}✓ Mise à jour terminée avec succès!${NC}"
+echo -e "${GREEN}[OK] Mise à jour terminée avec succès!${NC}"
 echo ""
 echo "L'application est accessible à: http://172.27.28.14"
 echo ""
