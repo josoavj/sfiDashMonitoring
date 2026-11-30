@@ -19,7 +19,7 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_ROOT"
 
 cleanup() {
-  echo -e "\n${YELLOW}⏹️  Arrêt du serveur frontend...${NC}"
+  echo -e "\n${YELLOW}[STOP] Arrêt du serveur frontend...${NC}"
   exit 0
 }
 
@@ -31,30 +31,30 @@ echo -e "${BLUE}╚════════════════════�
 
 # Check if backend is running (optional warning)
 if ! nc -z localhost 3001 2>/dev/null; then
-  echo -e "${YELLOW}⚠️  Le backend ne semble pas actif sur localhost:3001${NC}"
+  echo -e "${YELLOW}[WARNING] Le backend ne semble pas actif sur localhost:3001${NC}"
   echo -e "${YELLOW}   Lance ./local/start-backend-only.sh dans un autre terminal${NC}\n"
 fi
 
 # Install dependencies if missing
 if [ ! -d "frontend/node_modules" ] && [ ! -d "node_modules" ]; then
-  echo -e "${BLUE}📦 Installation des dépendances frontend...${NC}"
+  echo -e "${BLUE}[INFO] Installation des dépendances frontend...${NC}"
   npm install
-  echo -e "${GREEN}✓ Dépendances installées${NC}\n"
+  echo -e "${GREEN}[OK] Dépendances installées${NC}\n"
 fi
 
 # Start frontend
 echo -e "${CYAN}═══════════════════════════════════════════════════════${NC}"
-echo -e "${CYAN}📍 Démarrage du Frontend - Mode LOCAL${NC}"
+echo -e "${CYAN}[START] Démarrage du Frontend - Mode LOCAL${NC}"
 echo -e "${CYAN}═══════════════════════════════════════════════════════${NC}"
 
 export VITE_API_URL="http://localhost:3001"
 export VITE_BACKEND_WS_URL="ws://localhost:3001"
 
-echo -e "${GREEN}✅ Configuration:${NC}"
-echo -e "  🌐 Frontend:     http://localhost:5173"
-echo -e "  📡 Backend API:  $VITE_API_URL"
-echo -e "  🔌 WebSocket:    $VITE_BACKEND_WS_URL\n"
+echo -e "${GREEN}[INFO] Configuration:${NC}"
+echo -e "  Frontend:     http://localhost:5173"
+echo -e "  Backend API:  $VITE_API_URL"
+echo -e "  WebSocket:    $VITE_BACKEND_WS_URL\n"
 
-echo -e "${YELLOW}⏳ Lancement du serveur Vite...${NC}\n"
+echo -e "${YELLOW}[INFO] Lancement du serveur Vite...${NC}\n"
 
 npm run dev --workspace=frontend -- --port 5173
