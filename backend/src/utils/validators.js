@@ -6,6 +6,12 @@ const paginationSchema = {
   limit: joi.number().min(1).max(1000).default(50)
 };
 
+// Time range flexible : ISO strings (dashboard) ou epoch-millis (page Exploration)
+const flexibleTimeRange = joi.object({
+  from: joi.alternatives().try(joi.string().isoDate(), joi.number().integer().min(0)).required(),
+  to: joi.alternatives().try(joi.string().isoDate(), joi.number().integer().min(0)).required()
+});
+
 // Validateurs pour les endpoints de recherche et statistiques
 const validators = {
   searchParams: joi.object({
@@ -25,10 +31,15 @@ const validators = {
     ...paginationSchema
   }),
 
-  // Pagination pour exploration
+  // Pagination pour exploration (from/size, comme Elasticsearch et le frontend)
   explorationSearchParams: joi.object({
-    query: joi.string().max(500).required(),
-    ...paginationSchema
+    timeRange: flexibleTimeRange,
+    sourceIp: joi.string().ip({ version: ['ipv4', 'ipv6'] }),
+    sourcePort: joi.number().integer().min(1).max(65535),
+    from: joi.number().integer().min(0).max(100000).default(0),
+    size: joi.number().integer().min(1).max(1000).default(50),
+    sortField: joi.string().valid('@timestamp', 'source.ip', 'destination.ip', 'event.action').default('@timestamp'),
+    sortOrder: joi.string().valid('asc', 'desc').default('desc')
   }),
   
   statsParams: joi.object({
@@ -97,6 +108,36 @@ const validators = {
       from: joi.string().isoDate().required(),
       to: joi.string().isoDate().required()
     }).required()
+  }),
+
+  explorationStatsParams: joi.object({
+    timeRange: flexibleTimeRange,
+    sourceIp: joi.string().ip({ version: ['ipv4', 'ipv6'] }),
+    sourcePort: joi.number().integer().min(1).max(65535)
+  }),
+
+  ipRangeParams: joi.object({
+    timeRange: flexibleTimeRange,
+    startIp: joi.string().ip({ version: ['ipv4', 'ipv6'] }).required(),
+    endIp: joi.string().ip({ version: ['ipv4', 'ipv6'] }).required(),
+    field: joi.string().valid('source.ip', 'destination.ip').default('source.ip'),
+    from: joi.number().integer().min(0).max(100000).default(0),
+    size: joi.number().integer().min(1).max(1000).default(50),
+    sortField: joi.string().valid('@timestamp', 'source.ip', 'destination.ip', 'event.action').default('@timestamp'),
+    sortOrder: joi.string().valid('asc', 'desc').default('desc')
+  }),
+
+  ipRangeStatsParams: joi.object({
+    timeRange: flexibleTimeRange,
+    startIp: joi.string().ip({ version: ['ipv4', 'ipv6'] }).required(),
+    endIp: joi.string().ip({ version: ['ipv4', 'ipv6'] }).required(),
+    field: joi.string().valid('source.ip', 'destination.ip').default('source.ip')
+  }),
+
+  servicesByPortParams: joi.object({
+    timeRange: flexibleTimeRange,
+    port: joi.number().integer().min(1).max(65535).required(),
+    field: joi.string().valid('source.port', 'destination.port').default('destination.port')
   })
 };
 
