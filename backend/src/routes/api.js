@@ -613,18 +613,17 @@ function mountApiRoutes(app, esClient, logService) {
   app.post('/api/exploration/search', authenticate, apiLimiter, validate(validators.explorationSearchParams), async (req, res) => {
     try {
       const {
-        query,
-        skip = 0,
-        limit = 50,
         timeRange,
         sourceIp,
         sourcePort,
+        from = 0,
+        size: requestedSize = 50,
         sortField = '@timestamp',
         sortOrder = 'desc'
       } = req.body;
-      
+
       // Limiter la taille de la réponse
-      const size = Math.min(limit, 1000);
+      const size = Math.min(requestedSize, 1000);
 
       const filterClauses = [];
 
@@ -647,8 +646,8 @@ function mountApiRoutes(app, esClient, logService) {
 
       const result = await esClient.protectedSearch({
         index: process.env.ES_INDEX || 'filebeat-*',
-        from: skip,
-        size: size,
+        from,
+        size,
         body: {
           query: {
             bool: {
@@ -675,8 +674,6 @@ function mountApiRoutes(app, esClient, logService) {
       res.json({
         total: result.hits.total.value,
         hits: result.hits.hits,
-        skip: skip,
-        limit: size,
         took: result.took
       });
     } catch (err) {
@@ -685,7 +682,7 @@ function mountApiRoutes(app, esClient, logService) {
   });
 
   // Get aggregated stats for exploration search (for ALL results, not just paginated ones)
-  app.post('/api/exploration/stats', async (req, res) => {
+  app.post('/api/exploration/stats', authenticate, apiLimiter, validate(validators.explorationStatsParams), async (req, res) => {
     try {
       const {
         timeRange,
@@ -746,7 +743,7 @@ function mountApiRoutes(app, esClient, logService) {
   });
 
   // IP range search
-  app.post('/api/exploration/ip-range', async (req, res) => {
+  app.post('/api/exploration/ip-range', authenticate, apiLimiter, validate(validators.ipRangeParams), async (req, res) => {
     try {
       const {
         timeRange,
@@ -826,7 +823,7 @@ function mountApiRoutes(app, esClient, logService) {
   });
 
   // Get aggregated stats for IP range search
-  app.post('/api/exploration/ip-range-stats', async (req, res) => {
+  app.post('/api/exploration/ip-range-stats', authenticate, apiLimiter, validate(validators.ipRangeStatsParams), async (req, res) => {
     try {
       const {
         timeRange,
@@ -887,7 +884,7 @@ function mountApiRoutes(app, esClient, logService) {
   });
 
   // Service consumption by port
-  app.post('/api/exploration/services-by-port', async (req, res) => {
+  app.post('/api/exploration/services-by-port', authenticate, apiLimiter, validate(validators.servicesByPortParams), async (req, res) => {
     try {
       const {
         timeRange,
